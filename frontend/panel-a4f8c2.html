@@ -1,0 +1,442 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>УКБУиТК — Админ-панель</title>
+  <link rel="stylesheet" href="/style.css?v=101">
+  <script>(function(){try{if(localStorage.getItem('accessible_mode')==='1')document.documentElement.classList.add('accessible-mode');}catch(e){}})();</script>
+  <script src="/vue.global.prod.js"></script>
+</head>
+<body>
+  <div id="app">
+    <div v-if="!token" class="login-screen">
+      <div class="login-card">
+        <div class="login-logo"><img src="/logo.png" class="logo-icon" alt="Логотип УКБУиТК"></div>
+        <h1>Админ-панель</h1>
+        <p class="login-subtitle">УКБУиТК — управление сайтом</p>
+        <form @submit.prevent="login" class="login-form">
+          <div class="form-group"><label>Логин</label><input type="text" v-model="username" placeholder="admin" required autocomplete="username"></div>
+          <div class="form-group"><label>Пароль</label><input type="password" v-model="password" placeholder="••••••" required autocomplete="current-password"></div>
+          <button type="submit" class="btn btn-primary login-btn" :disabled="loginLoading">{{ loginLoading ? 'Вход...' : 'Войти в панель' }}</button>
+          <p v-if="loginError" class="login-error">❌ {{ loginError }}</p>
+        </form>
+        <a href="/" class="back-link">← Вернуться на сайт</a>
+      </div>
+    </div>
+
+    <div v-else>
+      <header>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-left">
+        <a href="/education-info.html" class="top-link">Сведения об образовательной организации</a>
+        <button class="top-accessibility" id="acc-toggle" type="button"><span class="acc-icon">👁</span><span class="acc-text">Версия для слабовидящих</span></button>
+      </div>
+      <div class="top-right">
+        <a href="https://vk.com/ukbuitk" target="_blank" rel="noopener" class="top-social">VK</a>
+        <a href="https://t.me/ukbuitk" target="_blank" rel="noopener" class="top-social">TG</a>
+        <span class="top-info">📍 г. Екатеринбург, Саранинский пер., 6</span>
+        <span class="top-info">📞 +7 (343) 256-30-60</span>
+        <a href="https://дистант-колледж.рф/" target="_blank" rel="noopener" class="top-cabinet">Дистанционное обучение</a>
+      </div>
+    </div>
+  </div>
+  <div class="main-header">
+    <div class="main-header-inner">
+      <a href="/" class="logo"><img src="/logo.png" class="logo-icon" alt="Логотип УКБУиТК"><span class="logo-text">УКБУиТК</span></a>
+      <nav class="main-nav" :class="{ 'mobile-open': mobileMenuOpen }">
+        <div class="nav-item has-dropdown" :class="{ 'open': openSubmenu === 'about' }">
+          <a href="/about.html">О колледже</a>
+          <button class="mobile-arrow" @click.prevent="toggleSubmenu('about')">▾</button>
+          <div class="dropdown">
+            <a href="/about.html#history">История и визитка</a>
+            <a href="/events.html">Новости и события</a>
+            <a href="/production.html">Учебно-производственный комплекс</a>
+            <a href="/teachers.html">Преподавателям / Методическая работа</a>
+            <a href="/safety.html">Безопасность</a>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown" :class="{ 'open': openSubmenu === 'applicants' }">
+          <a href="/applicants.html">Абитуриентам</a>
+          <button class="mobile-arrow" @click.prevent="toggleSubmenu('applicants')">▾</button>
+          <div class="dropdown">
+            <a href="/specialties.html">Специальности</a>
+            <a href="/applicants.html#commission">Приёмная комиссия и правила приёма</a>
+            <a href="/ratings.html">Рейтинги и списки</a>
+            <a href="/courses.html">Подготовительные курсы</a>
+            <a href="/dormitory.html">Общежитие</a>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown" :class="{ 'open': openSubmenu === 'students' }">
+          <a href="/timetable.html">Студентам</a>
+          <button class="mobile-arrow" @click.prevent="toggleSubmenu('students')">▾</button>
+          <div class="dropdown">
+            <a href="/timetable.html">Расписание занятий и звонков</a>
+            <a href="/departments.html">Учебные отделения</a>
+            <a href="/practice.html">Практика</a>
+            <a href="/student-life.html">Студенческая жизнь и спорт</a>
+            <a href="/social-support.html">Социальная поддержка и оплата</a>
+            <a href="/parents.html">Родителям</a>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown" :class="{ 'open': openSubmenu === 'dpo' }">
+          <a href="/dpo.html">Доп. образование</a>
+          <button class="mobile-arrow" @click.prevent="toggleSubmenu('dpo')">▾</button>
+          <div class="dropdown">
+            <a href="/dpo.html#courses">Курсы повышения квалификации</a>
+            <a href="/dpo.html#retraining">Переподготовка</a>
+            <a href="/dpo.html#master-classes">Мастер-классы</a>
+            <a href="/dpo.html#online">Онлайн-запись</a>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown" :class="{ 'open': openSubmenu === 'graduates' }">
+          <a href="/graduates.html">Выпускникам</a>
+          <button class="mobile-arrow" @click.prevent="toggleSubmenu('graduates')">▾</button>
+          <div class="dropdown">
+            <a href="/career.html">Центр карьеры</a>
+            <a href="/vacancies.html">Вакансии</a>
+            <a href="/gia.html">ГИА</a>
+          </div>
+        </div>
+        <div class="nav-item"><a href="/contacts.html">Контакты</a></div>
+        <div class="nav-item"><a href="/anticorruption.html">Антикоррупция</a></div>
+      </nav>
+      <button class="search-btn" aria-label="Поиск">🔍</button>
+      <button class="burger-btn" aria-label="Меню" @click="toggleMobileMenu">☰</button>
+    </div>
+  </div>
+</header>
+
+      <div class="admin-container">
+        <div class="admin-tabs" style="flex-wrap: wrap;">
+          <button class="admin-tab" :class="{ active: tab === 'news' }" @click="tab = 'news'">📰 Новости</button>
+          <button class="admin-tab" :class="{ active: tab === 'docs' }" @click="tab = 'docs'">📁 Документы</button>
+          <button class="admin-tab" :class="{ active: tab === 'timetable' }" @click="tab = 'timetable'">📅 Расписание (Excel)</button>
+          <button class="admin-tab" :class="{ active: tab === 'groups' }" @click="tab = 'groups'">👥 Группы</button>
+          <button class="admin-tab" :class="{ active: tab === 'teachers' }" @click="tab = 'teachers'">👨‍🏫 Преподаватели</button>
+        </div>
+
+        <div v-show="tab === 'news'" class="admin-panel">
+          <div class="admin-card">
+            <h2>➕ Создать новость</h2>
+            <form @submit.prevent="createNews" class="admin-form">
+              <div class="form-group"><label>Заголовок *</label><input type="text" v-model="newsForm.title" placeholder="Введите заголовок..." required></div>
+              <div class="form-group"><label>URL картинки</label><input type="url" v-model="newsForm.image_url" placeholder="https://example.com/image.jpg"></div>
+              <div class="form-group"><label>Текст новости *</label><textarea v-model="newsForm.content" rows="6" required></textarea></div>
+              <div class="form-group checkbox-group"><label><input type="checkbox" v-model="newsForm.is_published" :true-value="1" :false-value="0"> Опубликовать сразу</label></div>
+              <button type="submit" class="btn btn-primary" :disabled="creating">{{ creating ? 'Публикуем...' : '✅ Опубликовать' }}</button>
+              <p v-if="createMsg" class="admin-success">✅ {{ createMsg }}</p>
+              <p v-if="createError" class="admin-error">❌ {{ createError }}</p>
+            </form>
+          </div>
+          <div class="admin-card">
+            <h2>📋 Список новостей ({{ news.length }})</h2>
+            <div v-if="newsLoading" class="loading">Загрузка...</div>
+            <div v-else-if="news.length === 0" class="empty" style="padding:2rem;">Новостей пока нет</div>
+            <div v-else class="admin-list">
+              <div v-for="n in news" :key="n.id" class="admin-list-item">
+                <div class="admin-list-body"><h3>{{ n.title }}</h3><p class="admin-list-meta">📅 {{ formatDate(n.published_at) }}<span class="badge" :class="n.is_published ? 'badge-published' : 'badge-draft'">{{ n.is_published ? 'Опубликовано' : 'Черновик' }}</span></p></div>
+                <button class="btn-delete" @click="deleteNews(n.id)" title="Удалить">🗑</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div v-show="tab === 'docs'" class="admin-panel">
+          <div class="admin-card">
+            <h2>⬆ Загрузить документ</h2>
+            <div class="upload-zone" :class="{ dragging: isDragging }" @dragover.prevent="isDragging = true" @dragleave.prevent="isDragging = false" @drop.prevent="onDrop" @click="$refs.fileInput.click()">
+              <div class="upload-icon">📁</div>
+              <p>Перетащите файл сюда или <b>нажмите для выбора</b></p>
+              <small>PDF, DOCX, XLSX, JPG до 50 МБ</small>
+              <input ref="fileInput" type="file" @change="onFileSelect" style="display:none" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.zip">
+            </div>
+            <div class="form-group" style="margin-top:1.5rem;"><label>Категория</label>
+              <select v-model="uploadCategory">
+                <option value="general">Общие</option><option value="приказ">Приказы</option><option value="расписание">Расписание (файлы)</option><option value="антикоррупция">Антикоррупция</option><option value="просвещение">Просвещение</option>
+              </select>
+            </div>
+            <div v-if="uploadFile" class="upload-preview"><span>📄 {{ uploadFile.name }} ({{ formatSize(uploadFile.size) }})</span><button type="button" @click="uploadFile = null">✕</button></div>
+            <button v-if="uploadFile" class="btn btn-primary" @click="uploadDoc" :disabled="uploading" style="margin-top:1rem;">{{ uploading ? 'Загрузка...' : '📤 Загрузить' }}</button>
+            <p v-if="uploadMsg" class="admin-success">✅ {{ uploadMsg }}</p>
+            <p v-if="uploadError" class="admin-error">❌ {{ uploadError }}</p>
+          </div>
+          <div class="admin-card">
+            <h2>📚 Загруженные документы ({{ docs.length }})</h2>
+            <div v-if="docsLoading" class="loading">Загрузка...</div>
+            <div v-else-if="docs.length === 0" class="empty" style="padding:2rem;">Документов пока нет</div>
+            <div v-else class="admin-list">
+              <div v-for="d in docs" :key="d.id" class="admin-list-item">
+                <div class="admin-list-body"><h3>{{ d.filename }}</h3><p class="admin-list-meta">🏷 {{ d.category }} · 💾 {{ formatSize(d.size) }} · 📅 {{ formatDate(d.uploaded_at) }}</p></div>
+                <a :href="`/api/v1/documents/${d.id}/download`" class="btn-icon" title="Скачать">⬇</a>
+                <button class="btn-delete" @click="deleteDoc(d.id)" title="Удалить">🗑</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div v-show="tab === 'timetable'" class="admin-panel">
+          <div class="admin-card">
+            <h2>📅 Загрузить расписание (Excel)</h2>
+            <p style="color: #9ca3af; margin-bottom: 1.5rem; font-size: 0.95rem;">Загрузите файл <b>.xlsx</b>. ⚠️ <b>Старое расписание будет полностью удалено!</b></p>
+            <div class="upload-zone" :class="{ dragging: isTimetableDragging }" @dragover.prevent="isTimetableDragging = true" @dragleave.prevent="isTimetableDragging = false" @drop.prevent="onTimetableDrop" @click="$refs.timetableInput.click()">
+              <div class="upload-icon">📊</div><p>Перетащите Excel-файл или <b>нажмите для выбора</b></p><small>Только .xlsx или .xls</small>
+              <input ref="timetableInput" type="file" @change="onTimetableSelect" style="display:none" accept=".xlsx, .xls">
+            </div>
+            <div v-if="timetableFile" class="upload-preview"><span>📊 {{ timetableFile.name }} ({{ formatSize(timetableFile.size) }})</span><button type="button" @click="timetableFile = null">✕</button></div>
+            <button v-if="timetableFile" class="btn btn-primary" @click="uploadTimetable" :disabled="uploadingTimetable" style="margin-top:1rem;">{{ uploadingTimetable ? 'Обработка...' : '📤 Загрузить расписание' }}</button>
+            <p v-if="timetableMsg" class="admin-success">✅ {{ timetableMsg }}</p>
+            <p v-if="timetableError" class="admin-error">❌ {{ timetableError }}</p>
+          </div>
+        </div>
+
+        <div v-show="tab === 'groups'" class="admin-panel">
+          <div class="admin-card">
+            <h2>➕ Добавить группу</h2>
+            <form @submit.prevent="createGroup" class="admin-form">
+              <div class="form-group"><label>Название группы</label><input type="text" v-model="newGroupName" placeholder="Например: ИС-21" required></div>
+              <button type="submit" class="btn btn-primary" :disabled="creatingGroup">{{ creatingGroup ? 'Добавление...' : '✅ Добавить' }}</button>
+            </form>
+          </div>
+          <div class="admin-card">
+            <h2>📋 Список групп ({{ groups.length }})</h2>
+            <div v-if="groupsLoading" class="loading">Загрузка...</div>
+            <div v-else class="admin-list">
+              <div v-for="g in groups" :key="g.id" class="admin-list-item">
+                <div class="admin-list-body"><h3>{{ g.name }}</h3></div>
+                <button class="btn-delete" @click="deleteGroup(g.id)">🗑</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div v-show="tab === 'teachers'" class="admin-panel">
+          <div class="admin-card">
+            <h2>➕ Добавить преподавателя</h2>
+            <form @submit.prevent="createTeacher" class="admin-form">
+              <div class="form-group"><label>ФИО преподавателя</label><input type="text" v-model="newTeacherName" placeholder="Например: Иванов И.И." required></div>
+              <button type="submit" class="btn btn-primary" :disabled="creatingTeacher">{{ creatingTeacher ? 'Добавление...' : '✅ Добавить' }}</button>
+            </form>
+          </div>
+          <div class="admin-card">
+            <h2>📋 Список преподавателей ({{ teachers.length }})</h2>
+            <div v-if="teachersLoading" class="loading">Загрузка...</div>
+            <div v-else class="admin-list">
+              <div v-for="t in teachers" :key="t.id" class="admin-list-item">
+                <div class="admin-list-body"><h3>{{ t.full_name }}</h3></div>
+                <button class="btn-delete" @click="deleteTeacher(t.id)">🗑</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('click', function(e){var b=e.target.closest('#acc-toggle');if(!b)return;var on=document.documentElement.classList.toggle('accessible-mode');try{localStorage.setItem('accessible_mode',on?'1':'0');}catch(err){}var t=b.querySelector('.acc-text');if(t)t.textContent=on?'Обычная версия':'Версия для слабовидящих';});
+    document.addEventListener('DOMContentLoaded', function(){if(document.documentElement.classList.contains('accessible-mode')){var t=document.querySelector('#acc-toggle .acc-text');if(t)t.textContent='Обычная версия';}});
+  </script>
+  <script>
+    const { createApp } = Vue;
+    createApp({
+      data() {
+        return {
+          token: localStorage.getItem('admin_token') || '',
+          adminName: localStorage.getItem('admin_name') || 'Администратор',
+          username: '', password: '', loginLoading: false, loginError: '',
+          tab: 'news',
+          news: [], newsLoading: true, newsForm: { title: '', content: '', image_url: '', is_published: 1 }, creating: false, createMsg: '', createError: '',
+          docs: [], docsLoading: true, uploadFile: null, uploadCategory: 'general', uploading: false, uploadMsg: '', uploadError: '', isDragging: false,
+          timetableFile: null, isTimetableDragging: false, uploadingTimetable: false, timetableMsg: '', timetableError: '',
+          groups: [], groupsLoading: true, newGroupName: '', creatingGroup: false,
+          teachers: [], teachersLoading: true, newTeacherName: '', creatingTeacher: false,
+        };
+      },
+      mounted() { if (this.token) { this.loadNews(); this.loadDocs(); this.loadGroups(); this.loadTeachers(); } },
+      methods: {
+        async login() {
+          this.loginLoading = true; this.loginError = '';
+          try {
+            const fd = new URLSearchParams(); fd.append('username', this.username); fd.append('password', this.password);
+            const r = await fetch('/api/v1/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: fd });
+            if (!r.ok) { const e = await r.json().catch(() => ({})); throw new Error(e.detail || 'Неверный логин или пароль'); }
+            const d = await r.json(); this.token = d.access_token;
+            localStorage.setItem('admin_token', this.token); localStorage.setItem('admin_name', this.username); this.adminName = this.username;
+            this.loadNews(); this.loadDocs(); this.loadGroups(); this.loadTeachers();
+          } catch(e) { this.loginError = e.message; } finally { this.loginLoading = false; }
+        },
+        logout() { this.token = ''; this.adminName = ''; localStorage.removeItem('admin_token'); localStorage.removeItem('admin_name'); this.username = ''; this.password = ''; },
+        async loadNews() { this.newsLoading = true; try { const r = await fetch('/api/v1/news/all', { headers: { 'Authorization': 'Bearer ' + this.token } }); if (r.status === 401) { this.logout(); return; } if (r.ok) this.news = await r.json(); } catch(e) { console.error(e); } finally { this.newsLoading = false; } },
+        async createNews() { this.creating = true; this.createMsg = ''; this.createError = ''; try { const r = await fetch('/api/v1/news/', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + this.token }, body: JSON.stringify(this.newsForm) }); if (!r.ok) throw new Error('HTTP ' + r.status); const c = await r.json(); this.createMsg = 'Новость опубликована: ' + c.title; this.newsForm = { title: '', content: '', image_url: '', is_published: 1 }; this.loadNews(); setTimeout(() => this.createMsg = '', 4000); } catch(e) { this.createError = e.message; } finally { this.creating = false; } },
+        async deleteNews(id) { if (!confirm('Удалить новость #' + id + '?')) return; try { const r = await fetch(`/api/v1/news/${id}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + this.token } }); if (r.ok) this.loadNews(); } catch(e) { alert(e.message); } },
+        async loadDocs() { this.docsLoading = true; try { const r = await fetch('/api/v1/documents/'); if (r.ok) this.docs = await r.json(); } catch(e) { console.error(e); } finally { this.docsLoading = false; } },
+        onFileSelect(e) { const f = e.target.files[0]; if (f) this.uploadFile = f; },
+        onDrop(e) { this.isDragging = false; const f = e.dataTransfer.files[0]; if (f) this.uploadFile = f; },
+        async uploadDoc() { if (!this.uploadFile) return; this.uploading = true; this.uploadMsg = ''; this.uploadError = ''; try { const fd = new FormData(); fd.append('file', this.uploadFile); fd.append('category', this.uploadCategory); const r = await fetch('/api/v1/documents/upload', { method: 'POST', headers: { 'Authorization': 'Bearer ' + this.token }, body: fd }); if (!r.ok) throw new Error('HTTP ' + r.status); const u = await r.json(); this.uploadMsg = 'Файл загружен: ' + u.filename; this.uploadFile = null; this.loadDocs(); setTimeout(() => this.uploadMsg = '', 4000); } catch(e) { this.uploadError = e.message; } finally { this.uploading = false; } },
+        async deleteDoc(id) { if (!confirm('Удалить документ #' + id + '?')) return; try { const r = await fetch(`/api/v1/documents/${id}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + this.token } }); if (r.ok) this.loadDocs(); } catch(e) { alert(e.message); } },
+        onTimetableSelect(e) { const f = e.target.files[0]; if (f) this.timetableFile = f; },
+        onTimetableDrop(e) { this.isTimetableDragging = false; const f = e.dataTransfer.files[0]; if (f) this.timetableFile = f; },
+        async uploadTimetable() { if (!this.timetableFile) return; this.uploadingTimetable = true; this.timetableMsg = ''; this.timetableError = ''; try { const fd = new FormData(); fd.append('file', this.timetableFile); const r = await fetch('/api/v1/timetable/upload-excel', { method: 'POST', headers: { 'Authorization': 'Bearer ' + this.token }, body: fd }); if (!r.ok) { const e = await r.json().catch(() => ({})); throw new Error(e.detail || 'Ошибка загрузки Excel'); } const d = await r.json(); this.timetableMsg = d.message; this.timetableFile = null; setTimeout(() => this.timetableMsg = '', 5000); } catch(e) { this.timetableError = e.message; } finally { this.uploadingTimetable = false; } },
+        async loadGroups() { this.groupsLoading = true; try { const r = await fetch('/api/v1/groups/'); if (r.ok) this.groups = await r.json(); } catch(e) { console.error(e); } finally { this.groupsLoading = false; } },
+        async createGroup() { this.creatingGroup = true; try { const r = await fetch('/api/v1/groups/', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + this.token }, body: JSON.stringify({ name: this.newGroupName, course: 1 }) }); if (!r.ok) throw new Error('Ошибка'); this.newGroupName = ''; this.loadGroups(); } catch(e) { alert(e.message); } finally { this.creatingGroup = false; } },
+        async deleteGroup(id) { if (!confirm('Удалить группу?')) return; try { const r = await fetch(`/api/v1/groups/${id}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + this.token } }); if (r.ok) this.loadGroups(); } catch(e) { alert(e.message); } },
+        async loadTeachers() { this.teachersLoading = true; try { const r = await fetch('/api/v1/teachers/'); if (r.ok) this.teachers = await r.json(); } catch(e) { console.error(e); } finally { this.teachersLoading = false; } },
+        async createTeacher() { this.creatingTeacher = true; try { const r = await fetch('/api/v1/teachers/', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + this.token }, body: JSON.stringify({ full_name: this.newTeacherName }) }); if (!r.ok) throw new Error('Ошибка'); this.newTeacherName = ''; this.loadTeachers(); } catch(e) { alert(e.message); } finally { this.creatingTeacher = false; } },
+        async deleteTeacher(id) { if (!confirm('Удалить преподавателя?')) return; try { const r = await fetch(`/api/v1/teachers/${id}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + this.token } }); if (r.ok) this.loadTeachers(); } catch(e) { alert(e.message); } },
+        formatDate(d) { return d ? new Date(d).toLocaleDateString('ru-RU') : ''; },
+        formatSize(b) { if (!b) return '—'; const k = b/1024; return k < 1024 ? k.toFixed(1) + ' КБ' : (k/1024).toFixed(2) + ' МБ'; }
+      }
+    }).mount('#app');
+  </script>
+
+<!-- Модальное окно поиска (Добавлено автоматически) -->
+<div id="searchModal" class="search-modal" style="display: none;">
+  <div class="search-box">
+    <button class="search-close" id="searchClose" aria-label="Закрыть">✕</button>
+    <h3>Поиск по сайту</h3>
+    <form id="searchForm" action="/search.html" method="GET">
+      <input type="text" name="q" id="searchInput" placeholder="Введите запрос (например, 'Абитуриент')..." required>
+      <button type="submit" class="btn btn-primary">Найти</button>
+    </form>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var searchBtns = document.querySelectorAll('.search-btn');
+  var modal = document.getElementById('searchModal');
+  var closeBtn = document.getElementById('searchClose');
+  var input = document.getElementById('searchInput');
+
+  if (modal && searchBtns.length > 0) {
+    // Открытие по клику на лупу
+    searchBtns.forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        modal.style.display = 'flex';
+        setTimeout(function() { input.focus(); }, 100);
+      });
+    });
+
+    // Закрытие по крестику
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function() {
+        modal.style.display = 'none';
+      });
+    }
+
+    // Закрытие по клику вне окна
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+
+    // Закрытие по кнопке Esc
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.style.display === 'flex') {
+        modal.style.display = 'none';
+      }
+    });
+  }
+});
+</script>
+
+
+<!-- Подключение Google reCAPTCHA (ТЕСТОВЫЙ КЛЮЧ) -->
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+<script>
+// ═══════════════════════════════════════════
+// СТАНДАРТНАЯ ЗАЩИТА ФОРМ (Honeypot + reCAPTCHA)
+// ═══════════════════════════════════════════
+(function() {
+  function initBotProtection() {
+    document.querySelectorAll('form').forEach(function(form) {
+      if (form.dataset.botProtected === 'true') return;
+
+      // Пропускаем формы поиска
+      if (form.id === 'searchForm') return;
+      if (form.querySelector('input[name="q"]')) return;
+      if ((form.getAttribute('action') || '').includes('search')) return;
+
+      // Защищаем только формы с реальными полями
+      var hasTextarea = form.querySelector('textarea');
+      var hasInput = form.querySelector('input[type="text"], input[type="email"]');
+      if (!hasTextarea && !hasInput) return;
+
+      form.dataset.botProtected = 'true';
+
+      // ─── 1. HONEYPOT (невидимое поле) ───
+      var hp = document.createElement('input');
+      hp.type = 'text';
+      hp.name = 'website_url';
+      hp.className = 'bot-protection-hp';
+      hp.tabIndex = -1;
+      hp.autocomplete = 'off';
+      hp.setAttribute('aria-hidden', 'true');
+      form.insertBefore(hp, form.firstChild);
+
+      // ─── 2. GOOGLE RECAPTCHA ───
+      var captchaWrap = document.createElement('div');
+      captchaWrap.className = 'recaptcha-wrap';
+
+      // ВНИМАНИЕ: Это официальный ТЕСТОВЫЙ ключ от Google. 
+      // Всегда пропускает, показывает предупреждение.
+      // Потом замените на свой реальный ключ из консоли Google.
+      captchaWrap.innerHTML = '<div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>';
+
+      var submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        form.insertBefore(captchaWrap, submitBtn);
+      } else {
+        form.appendChild(captchaWrap);
+      }
+
+      // ─── ВАЛИДАЦИЯ ПРИ ОТПРАВКЕ ───
+      form.addEventListener('submit', function(e) {
+        var errors = [];
+
+        // Honeypot
+        if (hp.value.trim() !== '') {
+          errors.push('Обнаружена автоматическая отправка.');
+        }
+
+        // Проверка reCAPTCHA
+        if (typeof grecaptcha !== 'undefined') {
+          var response = grecaptcha.getResponse();
+          if (response.length === 0) {
+            errors.push('Пожалуйста, подтвердите, что вы не робот.');
+          }
+        }
+
+        if (errors.length > 0) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+
+          var oldErr = form.querySelector('.bot-error');
+          if (oldErr) oldErr.remove();
+
+          var errBox = document.createElement('div');
+          errBox.className = 'bot-error';
+          errBox.textContent = '⚠️ ' + errors.join(' ');
+          form.appendChild(errBox);
+
+          return false;
+        }
+      }, true); // capture: true — срабатывает раньше Vue
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBotProtection);
+  } else {
+    initBotProtection();
+  }
+})();
+</script>
+
+</body>
+</html>

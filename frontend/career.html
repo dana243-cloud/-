@@ -1,0 +1,288 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>УКБУиТК — Центр карьеры</title>
+  <link rel="stylesheet" href="/style.css?v=101">
+  <script>(function(){try{if(localStorage.getItem('accessible_mode')==='1')document.documentElement.classList.add('accessible-mode');}catch(e){}})();</script>
+  <script src="/vue.global.prod.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-left">
+        <a href="/education-info.html" class="top-link">Сведения об образовательной организации</a>
+        <button class="top-accessibility" id="acc-toggle" type="button"><span class="acc-icon">👁</span><span class="acc-text">Версия для слабовидящих</span></button>
+      </div>
+      <div class="top-right">
+        <a href="https://vk.com/ukbuitk" target="_blank" rel="noopener" class="top-social">VK</a>
+        <a href="https://t.me/ukbuitk" target="_blank" rel="noopener" class="top-social">TG</a>
+        <span class="top-info">📍 г. Екатеринбург, Саранинский пер., 6</span>
+        <span class="top-info">📞 +7 (343) 256-30-60</span>
+        <a href="https://дистант-колледж.рф/" target="_blank" rel="noopener" class="top-cabinet">Дистанционное обучение</a>
+      </div>
+    </div>
+  </div>
+  <div class="main-header">
+    <div class="main-header-inner">
+      <a href="/" class="logo"><img src="/logo.png" class="logo-icon" alt="Логотип УКБУиТК"><span class="logo-text">УКБУиТК</span></a>
+      <nav class="main-nav" :class="{ 'mobile-open': mobileMenuOpen }">
+        <div class="nav-item has-dropdown" :class="{ 'open': openSubmenu === 'about' }">
+          <a href="/about.html">О колледже</a>
+          <button class="mobile-arrow" @click.prevent="toggleSubmenu('about')">▾</button>
+          <div class="dropdown">
+            <a href="/about.html#history">История и визитка</a>
+            <a href="/events.html">Новости и события</a>
+            <a href="/production.html">Учебно-производственный комплекс</a>
+            <a href="/teachers.html">Преподавателям / Методическая работа</a>
+            <a href="/safety.html">Безопасность</a>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown" :class="{ 'open': openSubmenu === 'applicants' }">
+          <a href="/applicants.html">Абитуриентам</a>
+          <button class="mobile-arrow" @click.prevent="toggleSubmenu('applicants')">▾</button>
+          <div class="dropdown">
+            <a href="/specialties.html">Специальности</a>
+            <a href="/applicants.html#commission">Приёмная комиссия и правила приёма</a>
+            <a href="/ratings.html">Рейтинги и списки</a>
+            <a href="/courses.html">Подготовительные курсы</a>
+            <a href="/dormitory.html">Общежитие</a>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown" :class="{ 'open': openSubmenu === 'students' }">
+          <a href="/timetable.html">Студентам</a>
+          <button class="mobile-arrow" @click.prevent="toggleSubmenu('students')">▾</button>
+          <div class="dropdown">
+            <a href="/timetable.html">Расписание занятий и звонков</a>
+            <a href="/departments.html">Учебные отделения</a>
+            <a href="/practice.html">Практика</a>
+            <a href="/student-life.html">Студенческая жизнь и спорт</a>
+            <a href="/social-support.html">Социальная поддержка и оплата</a>
+            <a href="/parents.html">Родителям</a>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown" :class="{ 'open': openSubmenu === 'dpo' }">
+          <a href="/dpo.html">Доп. образование</a>
+          <button class="mobile-arrow" @click.prevent="toggleSubmenu('dpo')">▾</button>
+          <div class="dropdown">
+            <a href="/dpo.html#courses">Курсы повышения квалификации</a>
+            <a href="/dpo.html#retraining">Переподготовка</a>
+            <a href="/dpo.html#master-classes">Мастер-классы</a>
+            <a href="/dpo.html#online">Онлайн-запись</a>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown" :class="{ 'open': openSubmenu === 'graduates' }">
+          <a href="/graduates.html">Выпускникам</a>
+          <button class="mobile-arrow" @click.prevent="toggleSubmenu('graduates')">▾</button>
+          <div class="dropdown">
+            <a href="/career.html">Центр карьеры</a>
+            <a href="/vacancies.html">Вакансии</a>
+            <a href="/gia.html">ГИА</a>
+          </div>
+        </div>
+        <div class="nav-item"><a href="/contacts.html">Контакты</a></div>
+        <div class="nav-item"><a href="/anticorruption.html">Антикоррупция</a></div>
+      </nav>
+      <button class="search-btn" aria-label="Поиск">🔍</button>
+      <button class="burger-btn" aria-label="Меню" @click="toggleMobileMenu">☰</button>
+    </div>
+  </div>
+</header>
+
+    <main>
+      <div class="page-banner anim-down">
+        <h1>Центр карьеры</h1>
+        <p>Трудоустройство выпускников и партнеры</p>
+      </div>
+      <div class="page-content">
+        <div class="page-container">
+          <section class="page-section anim-left" style="animation-delay: 0.1s;">
+            <h2><span class="section-icon">💼</span><span class="section-underline typewriter-title">Центр карьеры</span></h2>
+            <p class="text-reveal" style="animation-delay: 2.5s;">
+              Добро пожаловать в раздел «Центр карьеры» Уральского колледжа бизнеса, управления и технологии красоты.
+            </p>
+            <p class="text-reveal" style="animation-delay: 2.7s; margin-top: 1rem;">
+              Информация на этой странице находится в стадии наполнения. Вы можете загрузить необходимые документы и материалы через панель администратора в разделе «Документы».
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+  <div class="footer-content">
+    <div class="footer-col"><h4>ГАПОУ СО «УКБУиТК»</h4><p>Государственное автономное профессиональное образовательное учреждение Свердловской области «Уральский колледж бизнеса, управления и технологии красоты»</p></div>
+    <div class="footer-col"><h4>Разделы</h4><a href="/about.html">О колледже</a><a href="/applicants.html">Абитуриентам</a><a href="/timetable.html">Студентам</a><a href="/dpo.html">Доп. образование</a><a href="/graduates.html">Выпускникам</a><a href="/contacts.html">Контакты</a><a href="/anticorruption.html">Антикоррупция</a></div>
+    <div class="footer-col"><h4>Быстрые ссылки</h4><a href="/parents.html">Родителям</a><a href="/teachers.html">Педагогам</a><a href="/documents.html">Документы</a><a href="/education-info.html">Сведения об образовательной организации</a><a href="/sitemap.html">Карта сайта</a><a href="/privacy.html">Политика конфиденциальности</a></div>
+    <div class="footer-col footer-requisites"><h4>Реквизиты</h4><p>📍 620146, г. Екатеринбург, пер. Саранинский, 6</p><p>📞 +7 (343) 256-30-60</p><p>✉️ info@ukbuitk.ru</p><p>ИНН 6678000000 · КПП 667801001</p><p>ОГРН 1026600000000 · ОКПО 00000000</p><p style="margin-top:0.75rem;">© 2026 ГАПОУ СО «УКБУиТК»</p></div>
+  </div>
+</footer>
+  </div>
+
+  <script>
+    document.addEventListener('click', function(e){var b=e.target.closest('#acc-toggle');if(!b)return;var on=document.documentElement.classList.toggle('accessible-mode');try{localStorage.setItem('accessible_mode',on?'1':'0');}catch(err){}var t=b.querySelector('.acc-text');if(t)t.textContent=on?'Обычная версия':'Версия для слабовидящих';});
+    document.addEventListener('DOMContentLoaded', function(){if(document.documentElement.classList.contains('accessible-mode')){var t=document.querySelector('#acc-toggle .acc-text');if(t)t.textContent='Обычная версия';}});
+  </script>
+  <script>
+    const { createApp } = Vue;
+    createApp({
+      data() { return { openSubmenu: null, mobileMenuOpen: false }; },
+      methods: {
+        toggleSubmenu(n) { this.openSubmenu = this.openSubmenu === n ? null : n; },
+        toggleMobileMenu() { this.mobileMenuOpen = !this.mobileMenuOpen; }
+      }
+    }).mount('#app');
+  </script>
+
+<!-- Модальное окно поиска (Добавлено автоматически) -->
+<div id="searchModal" class="search-modal" style="display: none;">
+  <div class="search-box">
+    <button class="search-close" id="searchClose" aria-label="Закрыть">✕</button>
+    <h3>Поиск по сайту</h3>
+    <form id="searchForm" action="/search.html" method="GET">
+      <input type="text" name="q" id="searchInput" placeholder="Введите запрос (например, 'Абитуриент')..." required>
+      <button type="submit" class="btn btn-primary">Найти</button>
+    </form>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var searchBtns = document.querySelectorAll('.search-btn');
+  var modal = document.getElementById('searchModal');
+  var closeBtn = document.getElementById('searchClose');
+  var input = document.getElementById('searchInput');
+
+  if (modal && searchBtns.length > 0) {
+    // Открытие по клику на лупу
+    searchBtns.forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        modal.style.display = 'flex';
+        setTimeout(function() { input.focus(); }, 100);
+      });
+    });
+
+    // Закрытие по крестику
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function() {
+        modal.style.display = 'none';
+      });
+    }
+
+    // Закрытие по клику вне окна
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+
+    // Закрытие по кнопке Esc
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.style.display === 'flex') {
+        modal.style.display = 'none';
+      }
+    });
+  }
+});
+</script>
+
+
+<!-- Подключение Google reCAPTCHA (ТЕСТОВЫЙ КЛЮЧ) -->
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+<script>
+// ═══════════════════════════════════════════
+// СТАНДАРТНАЯ ЗАЩИТА ФОРМ (Honeypot + reCAPTCHA)
+// ═══════════════════════════════════════════
+(function() {
+  function initBotProtection() {
+    document.querySelectorAll('form').forEach(function(form) {
+      if (form.dataset.botProtected === 'true') return;
+
+      // Пропускаем формы поиска
+      if (form.id === 'searchForm') return;
+      if (form.querySelector('input[name="q"]')) return;
+      if ((form.getAttribute('action') || '').includes('search')) return;
+
+      // Защищаем только формы с реальными полями
+      var hasTextarea = form.querySelector('textarea');
+      var hasInput = form.querySelector('input[type="text"], input[type="email"]');
+      if (!hasTextarea && !hasInput) return;
+
+      form.dataset.botProtected = 'true';
+
+      // ─── 1. HONEYPOT (невидимое поле) ───
+      var hp = document.createElement('input');
+      hp.type = 'text';
+      hp.name = 'website_url';
+      hp.className = 'bot-protection-hp';
+      hp.tabIndex = -1;
+      hp.autocomplete = 'off';
+      hp.setAttribute('aria-hidden', 'true');
+      form.insertBefore(hp, form.firstChild);
+
+      // ─── 2. GOOGLE RECAPTCHA ───
+      var captchaWrap = document.createElement('div');
+      captchaWrap.className = 'recaptcha-wrap';
+
+      // ВНИМАНИЕ: Это официальный ТЕСТОВЫЙ ключ от Google. 
+      // Всегда пропускает, показывает предупреждение.
+      // Потом замените на свой реальный ключ из консоли Google.
+      captchaWrap.innerHTML = '<div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>';
+
+      var submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        form.insertBefore(captchaWrap, submitBtn);
+      } else {
+        form.appendChild(captchaWrap);
+      }
+
+      // ─── ВАЛИДАЦИЯ ПРИ ОТПРАВКЕ ───
+      form.addEventListener('submit', function(e) {
+        var errors = [];
+
+        // Honeypot
+        if (hp.value.trim() !== '') {
+          errors.push('Обнаружена автоматическая отправка.');
+        }
+
+        // Проверка reCAPTCHA
+        if (typeof grecaptcha !== 'undefined') {
+          var response = grecaptcha.getResponse();
+          if (response.length === 0) {
+            errors.push('Пожалуйста, подтвердите, что вы не робот.');
+          }
+        }
+
+        if (errors.length > 0) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+
+          var oldErr = form.querySelector('.bot-error');
+          if (oldErr) oldErr.remove();
+
+          var errBox = document.createElement('div');
+          errBox.className = 'bot-error';
+          errBox.textContent = '⚠️ ' + errors.join(' ');
+          form.appendChild(errBox);
+
+          return false;
+        }
+      }, true); // capture: true — срабатывает раньше Vue
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBotProtection);
+  } else {
+    initBotProtection();
+  }
+})();
+</script>
+
+</body>
+</html>
